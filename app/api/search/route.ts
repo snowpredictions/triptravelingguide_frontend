@@ -18,7 +18,10 @@ export async function GET(request: Request): Promise<NextResponse<PostSummary[]>
       return haystack.includes(q);
     });
 
-    return NextResponse.json(matches.slice(0, 20));
+    // The same search is answered from the CDN for an hour instead of reading the database again.
+    return NextResponse.json(matches.slice(0, 20), {
+      headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
+    });
   } catch {
     return NextResponse.json([]);
   }

@@ -107,10 +107,9 @@ function splitHtmlIntoChunks(html: string, n: number): string[] {
   return chunks.filter((c) => c.trim());
 }
 
-// Re-fetch each post from Supabase at most every 5 minutes (ISR), matching the
-// home/category/blog pages, so an edited or rewritten post shows its new content
-// live without a redeploy. Without this, post bodies stay baked from build time.
-export const revalidate = 300;
+// Rebuilt at most once a day (ISR). The CMS calls /api/revalidate when a post is
+// published or edited, so changes still show right away without a redeploy. Without this, post bodies stay baked from build time.
+export const revalidate = 86400;
 
 // Pre-render every known post at build time; revalidate via the content layer.
 export async function generateStaticParams() {

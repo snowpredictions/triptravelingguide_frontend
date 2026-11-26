@@ -14,7 +14,7 @@ import { PaginatedGrid } from "@/components/blog/PaginatedGrid";
 import { ArticleCarousel } from "@/components/blog/ArticleCarousel";
 import { Reveal } from "@/components/motion/Reveal";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const cats = await getCategories();

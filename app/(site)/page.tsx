@@ -28,7 +28,7 @@ const StatsBand = dynamic(() =>
 
 // Keep the home page fresh: re-fetch CMS content every 5 minutes (ISR) so new
 // posts, categories and stories appear without a redeploy.
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default async function HomePage() {
   const [featured, latest, categories, allPosts, storyCards] = await Promise.all([

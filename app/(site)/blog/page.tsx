@@ -7,7 +7,7 @@ import { PostExplorer } from "@/components/blog/PostExplorer";
 import { ArticleCarousel } from "@/components/blog/ArticleCarousel";
 import { PageBanner } from "@/components/layout/PageBanner";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata: Metadata = buildMetadata({
   title: "All articles",

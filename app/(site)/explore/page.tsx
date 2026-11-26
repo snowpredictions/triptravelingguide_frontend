@@ -10,7 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { CategoryCard } from "@/components/category/CategoryCard";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata: Metadata = buildMetadata({
   title: "Explore categories",

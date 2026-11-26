@@ -10,7 +10,7 @@ import { webStories } from "@/lib/web-stories";
 // builds the sitemap once at deploy time and serves that copy forever: a post
 // published after a deploy stays out of the sitemap until someone happens to
 // redeploy, which is how `cordelia-cruise-rules` went missing on 17 Jul 2026.
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([getAllPosts(), getCategories()]);
