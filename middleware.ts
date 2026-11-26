@@ -36,8 +36,15 @@ const GONE_SLUGS = new Set<string>([
   "web-stories/pittsburgh-winter-forecast-2024-2025",
 ]);
 
+// Scanner bots ask for WordPress and secret files. Without this each one reaches the post page,
+// which queries the database and caches a 404. Answer them here, cheaply.
+const JUNK = /^(wp-admin|wp-includes|wp-content|\.git)(\/|$)|\.(php|env)$/i;
+
 export function middleware(req: NextRequest): NextResponse {
   const slug = req.nextUrl.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  if (JUNK.test(slug)) {
+    return new NextResponse("Not found", { status: 404, headers: { "cache-control": "public, s-maxage=86400" } });
+  }
   if (GONE_SLUGS.has(slug)) {
     return new NextResponse(
       "<!doctype html><meta charset=utf-8><title>410 Gone</title>" +
@@ -51,6 +58,12 @@ export function middleware(req: NextRequest): NextResponse {
 export const config = {
   // Keep in sync with GONE_SLUGS above (both the plain and trailing-slash form).
   matcher: [
+    "/wp-admin/:path*",
+    "/wp-includes/:path*",
+    "/wp-content/:path*",
+    "/.git/:path*",
+    "/(.*\\.php)",
+    "/(.*\\.env)",
     "/how-to-visit-yukevalo-island",
     "/how-to-visit-yukevalo-island/",
     "/snow-prediction-2025-2026-winter-2025-2026-snow-forecast",
